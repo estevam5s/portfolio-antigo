@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* os pontos animados passam da largura da tela */
+html {
+  overflow-x: clip;
+}
