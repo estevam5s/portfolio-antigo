@@ -1,27 +1,20 @@
 import AnimatedText from "@/components/AnimatedText";
 import Layout from "@/components/Layout";
 import TransitionEffect from "@/components/TransitionEffect";
-import Head from "next/head";
+import Topo from "@/components/Topo";
 import Link from "next/link";
 import React from "react";
 
 const NotFound = () => {
   return (
     <>
-      <Head>
-        <title>Awesome Portfolio Built with Nextjs | 404 Page </title>
-        <meta
-          name="description"
-          content="Explore o portfólio do desenvolvedor Nestjs da Estácio e 
-          descubra os mais recentes projetos no backend e artigos de engenharia de software."
-        />
-      </Head>
+      <Topo titulo="Página não encontrada" descricao="Este endereço não existe." />
       <TransitionEffect />
       <main className="h-[75vh] w-full dark:bg-dark ">
         <Layout className="relative !bg-transparent !pt-16 flex flex-col items-center justify-center">
           <AnimatedText text="404" className=" " />
           <AnimatedText
-            text="Page Not Found."
+            text="Página não encontrada."
             className=" !text-7xl "
           />
           <Link
@@ -31,7 +24,7 @@ const NotFound = () => {
         dark:bg-light dark:text-dark hover:dark:bg-dark hover:dark:text-light hover:dark:border-light
         "
           >
-            Go To Home
+            Voltar ao início
           </Link>
         </Layout>
       </main>

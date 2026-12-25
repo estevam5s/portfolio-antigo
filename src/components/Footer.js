@@ -10,10 +10,10 @@ const Footer = () => {
     "
     >
       <Layout className="py-8 flex items-center justify-between lg:flex-col lg:py-6">
-        <span>{new Date().getFullYear()} &copy; All Rights Reserved.</span>
+        <span>{new Date().getFullYear()} &copy; Estevam Souza. Todos os direitos reservados.</span>
 
         <div className="flex items-center lg:py-2">
-          Built with <span className="text-primary text-2xl px-1 dark:text-primaryDark">&#9825;	</span> by&nbsp;
+          Feito com <span className="text-primary text-2xl px-1 dark:text-primaryDark">&#9825;	</span> e&nbsp;
           <Link
             href="https://nextjs.org/"
             target="_blank"
@@ -28,7 +28,7 @@ const Footer = () => {
           target="_blank"
           className="underline underline-offset-2"
         >
-          Portfólio Profissional
+          estevamsouza.com.br
         </Link>
       </Layout>
     </footer>

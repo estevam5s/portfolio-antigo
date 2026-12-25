@@ -11,7 +11,7 @@ const Skill = ({ name, x, y }) => {
       initial={{ x: 0, y: 0 }}
       whileInView={{ x: x, y: y, transition: { duration: 1.5 } }}
       viewport={{ once: true }}
-      className="cursor-pointer w-max origin-center absolute 
+      className="w-max origin-center absolute 
        font-semibold bg-dark text-light py-3 px-6 rounded-full dark:bg-light dark:text-dark
        lg:py-2 lg:px-4 md:text-sm md:py-1.5 md:px-3  xs:bg-transparent xs:dark:bg-transparent xs:text-dark xs:dark:text-light xs:font-bold
        "
@@ -21,12 +21,15 @@ const Skill = ({ name, x, y }) => {
   );
 };
 
-const Skills = () => {
+// posições em volta do centro, no desenho original
+const LUGARES = [["-20vw", "2vw"], ["-5vw", "-10vw"], ["20vw", "6vw"], ["0vw", "12vw"], ["-20vw", "-15vw"], ["15vw", "-12vw"], ["-32vw", "-5vw"], ["32vw", "-5vw"], ["0vw", "-20vw"], ["-25vw", "18vw"], ["18vw", "18vw"]];
+
+const Skills = ({ lista }) => {
   const ref = useRef(null);
   return (
     <>
       <h2 className="font-bold text-8xl mt-64 w-full text-center md:text-6xl md:mt-32">
-        Skills
+        Tecnologias
       </h2>
       <div
         ref={ref}
@@ -37,25 +40,22 @@ const Skills = () => {
       "
       >
 
-        <motion.div whileHover={{ scale: 1.05 }} className="cursor-pointer flex rounded-full font-semibold bg-dark text-light p-8 shadow-dark
+        <motion.div whileHover={{ scale: 1.05 }} className="flex rounded-full font-semibold bg-dark text-light p-8 shadow-dark
         dark:bg-light dark:text-dark lg:p-6 md:p-4 xs:text-xs xs:p-2
         ">
-          Nestjs
+          {lista[0]}
         </motion.div>
 
-        <Skill name="HTML" x="-20vw" y="2vw" />
-
-        <Skill name="JavaScript" x="-5vw" y="-10vw" />
-        <Skill name="TypeScript" x="20vw" y="6vw" />
-        <Skill name="Kali" x="0vw" y="12vw" />
-        <Skill name="Python" x="-20vw" y="-15vw" />
-        <Skill name="GatsbyJS" x="15vw" y="-12vw" />
-        <Skill name="Github" x="-35vw" y="-5vw" />
-        <Skill name="Docker" x="32vw" y="-5vw" />
-        <Skill name="Node" x="0vw" y="-20vw" />
-        <Skill name="C++" x="-25vw" y="18vw" />
-        <Skill name="MongoDB" x="28vw" y="18vw" />
-      </div></>
+        {LUGARES.map(([x, y], i) => lista[i + 1] && <Skill key={lista[i + 1]} name={lista[i + 1]} x={x} y={y} />)}
+      </div>
+      {lista.length > 12 && (
+        <ul className="-mt-32 mb-64 flex flex-wrap justify-center gap-3 md:-mt-16 md:mb-32">
+          {lista.slice(12).map((t) => (
+            <li key={t} className="rounded-full border border-solid border-dark px-4 py-1.5 font-semibold dark:border-light md:text-sm">{t}</li>
+          ))}
+        </ul>
+      )}
+    </>
   );
 };
 

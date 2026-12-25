@@ -1,12 +1,11 @@
 import Layout from "@/components/Layout";
-import Head from "next/head";
+import Topo from "@/components/Topo";
+import { ler } from "@/lib/painel.mjs";
 import Image from "next/image";
-import profile from "../../public/images/profile/developer-pic-2.jpg";
 import { useInView, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useRef } from "react";
 import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Education from "@/components/Education";
+import LinhaDoTempo from "@/components/LinhaDoTempo";
 import AnimatedText from "@/components/AnimatedText";
 import TransitionEffect from "@/components/TransitionEffect";
 
@@ -34,15 +33,10 @@ function AnimatedNumberFramerMotion({ value }) {
   return <span ref={ref} />;
 }
 
-export default function About() {
+export default function About({ perfil, curriculo, tecnologias, numeros }) {
   return (
     <>
-      <Head>
-        <title>Minimal Portfolio Built with Nextjs | About Page</title>
-        <meta name="description" content="Saiba mais sobre o Estevam, um desenvolvedor Nest.js apaixonado por
-          criando soluções inovadoras. Descubra dicas para criar um portfólio de desenvolvedores e insights sobre
-          desenvolvimento full-stack, desenvolvimento front-end e desenvolvimento back-end." />
-      </Head>
+      <Topo titulo="Sobre" descricao={perfil.sobre.texto} imagem={perfil.foto} />
       <TransitionEffect />
       <main
         className={`flex  w-full flex-col items-center justify-center dark:text-light`}
@@ -59,11 +53,8 @@ export default function About() {
               <h2 className="mb-4 text-lg font-bold uppercase text-dark/75 dark:text-light/75">
                 BIOGRAFIA
               </h2>
-              <p className="font-medium ">
-                Apaixonado por tecnologia. Tento descobrir o que está em alta no mercado.
-                Tenho uma grande paixão por aprender e procuro estar sempre atualizado com
-                o que está acontecendo no mundo da tecnologia.
-              </p>
+              <p className="font-medium">{perfil.sobre.texto}</p>
+              <p className="mt-4 font-medium">{perfil.sobre.complemento}</p>
             </div>
             <div className="relative col-span-3 h-max rounded-2xl border-2 border-solid border-dark 
             bg-light p-8 dark:border-light dark:bg-dark
@@ -75,9 +66,11 @@ export default function About() {
         dark:bg-light  "
               />
               <Image
-                className="h-auto w-full rounded-2xl"
-                src={profile}
-                alt="Codebucks"
+                className="aspect-square w-full rounded-2xl object-cover object-top"
+                src={perfil.foto}
+                width={800}
+                height={800}
+                alt={perfil.nome}
                 sizes="(max-width: 768px) 100vw,
               (max-width: 1200px) 50vw,
               33vw"
@@ -86,43 +79,38 @@ export default function About() {
             </div>
             <div className="col-span-2 flex flex-col items-end justify-between xl:col-span-8 xl:flex-row 
             xl:items-center md:order-3">
-              <div className="flex flex-col items-end justify-center xl:items-center">
-                <span className="inline-block text-7xl font-bold md:text-6xl sm:text-5xl xs:text-4xl">
-                  <AnimatedNumberFramerMotion value={15} />+
-                </span>
-                <h2 className="mb-4 text-xl font-medium capitalize text-dark/75 dark:text-light/75 
-                xl:text-center md:text-lg sm:text-base xs:text-sm">
-                  Extensões VSCODE
-                </h2>
-              </div>
-
-              <div className="flex flex-col items-end justify-center xl:items-center">
-                <span className="inline-block text-7xl font-bold md:text-6xl sm:text-5xl xs:text-4xl">
-                  <AnimatedNumberFramerMotion value={20} />+
-                </span>
-                <h2 className="mb-4 text-xl font-medium capitalize text-dark/75 dark:text-light/75 
-                xl:text-center md:text-lg sm:text-base xs:text-sm">
-                  Projetos
-                </h2>
-              </div>
-
-              <div className="flex flex-col items-end justify-center xl:items-center">
-                <span className="inline-block text-7xl font-bold md:text-6xl sm:text-5xl xs:text-4xl">
-                  <AnimatedNumberFramerMotion value={0.1} />+
-                </span>
-                <h2 className="mb-4 text-xl font-medium capitalize text-dark/75 dark:text-light/75 
-                xl:text-center md:text-lg sm:text-base xs:text-sm">
-                  Anos de Experiência
-                </h2>
-              </div>
+              {numeros.map((n) => (
+                <div key={n.nome} className="flex flex-col items-end justify-center xl:items-center">
+                  <span className="inline-block text-7xl font-bold md:text-6xl sm:text-5xl xs:text-4xl">
+                    <AnimatedNumberFramerMotion value={n.valor} />{n.mais && "+"}
+                  </span>
+                  <h2 className="mb-4 text-xl font-medium text-dark/75 dark:text-light/75 text-right
+                  xl:text-center md:text-lg sm:text-base xs:text-sm">
+                    {n.nome}
+                  </h2>
+                </div>
+              ))}
             </div>
           </div>
 
-          <Skills />
-          <Experience />
-          <Education />
+          <Skills lista={tecnologias} />
+          <LinhaDoTempo titulo="Experiência" itens={curriculo.experiencias} />
+          <LinhaDoTempo titulo="Formação" itens={curriculo.formacao} />
         </Layout>
       </main>
     </>
   );
+}
+
+export async function getStaticProps() {
+  const [perfil, curriculo, lista] = await Promise.all([ler("perfil"), ler("curriculo"), ler("projetos", { completos: true })]);
+  const vistas = new Set();
+  const tecnologias = perfil.tecnologias.filter((t) => !vistas.has(t.toLowerCase()) && vistas.add(t.toLowerCase()));
+  const anos = perfil.sobre.numeros.find((n) => /ano/i.test(n.label));
+  const numeros = [
+    { nome: "Projetos", valor: lista.projetos.length },
+    { nome: "Extensões do VS Code", valor: lista.projetos.filter((p) => p.tipo === "extensao").length },
+    anos && { nome: "Anos de experiência", valor: parseInt(anos.value, 10) || 0, mais: anos.value.includes("+") },
+  ].filter((n) => n?.valor);
+  return { props: { perfil, curriculo, tecnologias, numeros }, revalidate: 30 };
 }

@@ -1,22 +1,15 @@
 import AnimatedText from "@/components/AnimatedText";
 import { motion, useMotionValue } from "framer-motion";
-import Head from "next/head";
-import Image from "next/image";
-import blog1 from "../../public/images/articles/pagination component in reactjs.jpg";
-import blog2 from "../../public/images/articles/create loading screen in react js.jpg";
-import blog3 from "../../public/images/articles/form validation in reactjs using custom react hook.png";
-import blog4 from "../../public/images/articles/smooth scrolling in reactjs.png";
-import blog5 from "../../public/images/articles/create modal component in react using react portals.png";
-import blog6 from "../../public/images/articles/todo list app built using react redux and framer motion.png";
-import blog7 from "../../public/images/articles/What is Redux with easy explanation.png";
-import blog8 from "../../public/images/articles/What is higher order component in React.jpg";
+import Topo from "@/components/Topo";
+import { dia } from "@/lib/datas";
+import { ler } from "@/lib/painel.mjs";
 
 import Layout from "@/components/Layout";
 import Link from "next/link";
 import { useRef } from "react";
 import TransitionEffect from "@/components/TransitionEffect";
 
-const FramerImage = motion(Image);
+const FramerImage = motion.img;
 
 const MovingImg = ({ title, img, link }) => {
   const x = useMotionValue(0);
@@ -24,6 +17,7 @@ const MovingImg = ({ title, img, link }) => {
   const imgRef = useRef(null);
 
   function handleMouse(event) {
+    if (!img) return;
     imgRef.current.style.display = "inline-block";
     x.set(event.pageX);
     y.set(-10);
@@ -43,23 +37,20 @@ const MovingImg = ({ title, img, link }) => {
         onMouseMove={handleMouse}
         onMouseLeave={handleMouseLeave}
       >
-        <h2 className="capitalize text-xl font-semibold hover:underline dark:text-light md:text-lg xs:text-base">
+        <h2 className="text-xl font-semibold hover:underline dark:text-light md:text-lg xs:text-base">
           {title}
         </h2>
         <FramerImage
-          src={img}
+          src={img || undefined}
           ref={imgRef}
-          alt={title}
-          className="w-96 h-auto z-10 hidden absolute rounded-lg md:!hidden"
+          alt=""
+          className="w-96 max-w-none aspect-[2/1] object-cover z-10 hidden absolute rounded-lg md:!hidden"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1, transition: { duration: 0.2 } }}
           style={{
             x: x,
             y: y,
           }}
-          sizes="(max-width: 768px) 60vw,
-              (max-width: 1200px) 40vw,
-              33vw"
         />
       </Link>
     </>
@@ -102,16 +93,14 @@ const FeaturedArticle = ({ img, title, time, summary, link }) => {
         <FramerImage
           src={img}
           alt={title}
-          className="w-full h-auto"
+          className="w-full aspect-[2/1] object-cover"
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.2 }}
-          sizes="100vw"
-          priority
         />
       </Link>
 
       <Link href={link} target={"_blank"}>
-        <h2 className="capitalize text-2xl font-bold my-2 mt-4 hover:underline xs:text-lg">
+        <h2 className="text-2xl font-bold my-2 mt-4 hover:underline xs:text-lg">
           {title}
         </h2>
       </Link>
@@ -123,73 +112,50 @@ const FeaturedArticle = ({ img, title, time, summary, link }) => {
   );
 };
 
-export default function Articles() {
+const FORA = [
+  { titulo: "CRUD com NestJS usando Postgres", onde: "Medium", url: "https://medium.com/@estevamsouzalaureth/crud-com-nestjs-usando-postgres-com-docker-10c5c0149e5e" },
+  { titulo: "Implementando uma REST API com NestJS usando o Prisma 4", onde: "Medium", url: "https://medium.com/@estevamsouzalaureth/implementando-uma-rest-api-com-nestjs-usando-o-prisma-na-sua-mais-recente-vers%C3%A3o-a-vers%C3%A3o-4-%EF%B8%8F-72d3d04bfa51" },
+  { titulo: "DevNews Weekly #003: o Deno irá substituir o Node no back-end?", onde: "LinkedIn", url: "https://www.linkedin.com/pulse/devnews-weekly-003-o-deno-ir%25C3%25A1-substituir-node-backend/" },
+  { titulo: "DevNews Weekly #002: compreendendo a notação Big O", onde: "LinkedIn", url: "https://www.linkedin.com/pulse/devnews-weekly-001-compreendendo-nota%25C3%25A7%25C3%25A3o-big-o-e-sua/" },
+  { titulo: "DevNews Weekly #001: desenvolvendo um chatbot com NestJS", onde: "LinkedIn", url: "https://www.linkedin.com/pulse/desenvolvendo-um-chatbot-com-nestjs-backend-%25E1%25B5%2588%25E1%25B5%2589%25E1%25B5%259B-/" },
+];
+
+const Lista = ({ titulo, itens }) => itens.length > 0 && (
+  <>
+    <h2 className="font-bold text-4xl w-full text-center mt-32 my-16 md:text-3xl md:mt-20 md:mb-8">{titulo}</h2>
+    <ul className="flex flex-col items-center relative">
+      {itens.map((a) => <Article key={a.url} title={a.titulo} img={a.capa} date={a.data} link={a.url} />)}
+    </ul>
+  </>
+);
+
+export default function Articles({ destaques, posts, artigos }) {
   return (
     <>
-      <Head>
-        <title>Simple Portfolio Built with Nextjs | Articles Page</title>
-        <meta name="description" content="Browse through CodeBucks's collection of software engineering articles and 
-        tutorials on Next.js, React.js, web development, and more. 
-        Gain valuable insights and stay up-to-date with SEO tips for building a developer portfolio." />
-      </Head>
+      <Topo titulo="Artigos" descricao="Posts do blog, guias e artigos de Estevam Souza." />
       <TransitionEffect />
-      <main
-        className={`w-full mb-16 flex flex-col items-center justify-center dark:text-light overflow-hidden`}
-      >
+      <main className="w-full mb-16 flex flex-col items-center justify-center dark:text-light overflow-hidden">
         <Layout className="pt-16">
           <AnimatedText
             text="Palavras podem mudar o mundo!"
             className="!text-8xl !leading-tight mb-16 lg:!text-7xl sm:!text-6xl xs:!text-4xl sm:mb-8"
           />
-
           <ul className="grid grid-cols-2 gap-16 lg:gap-8 md:grid-cols-1 md:gap-y-16">
-            <FeaturedArticle
-              img={blog1}
-              title="CRUD com NestJS usando Postgres"
-              time="13 min read"
-              summary="O NestJS é um framework back-end baseado no popular framework front-end Angular como sua inspiração,
-              o seu uso é na linguagem Typescript. E como no Angular traz um CLI para construção de modules, controllers, services, guards,
-              e muito mais, nos poupando de escrever aquelas linhas de códigos repetitivas."
-              link="https://medium.com/@estevamsouzalaureth/crud-com-nestjs-usando-postgres-com-docker-10c5c0149e5e"
-            />
-
-            <FeaturedArticle
-              img={blog2}
-              title="🚀Implementando uma rest-api com NestJS⚡ usando o prisma na sua mais recente versão, a versão 4 ⚠️"
-              time="16 min read"
-              summary="Neste post, vamos aprender a construir uma API NestJS Prisma REST do zero. Ao contrário de muitos outros posts sobre o tema,
-              vamos começar com o básico do Prisma e também suas vantagens. Assim que cobrirmos o essencial, montaremos nosso projeto de forma passo a passo.
-              Isso nos ajudará a construir um tutorial abrangente do NestJS Prisma que pode ajudá-lo a começar com o Prisma ORM em seus próprios projetos com facilidade."
-              link="https://medium.com/@estevamsouzalaureth/implementando-uma-rest-api-com-nestjs-usando-o-prisma-na-sua-mais-recente-vers%C3%A3o-a-vers%C3%A3o-4-%EF%B8%8F-72d3d04bfa51"
-            />
+            {destaques.map((a) => <FeaturedArticle key={a.url} img={a.capa} title={a.titulo} time={a.tempo} summary={a.resumo} link={a.url} />)}
           </ul>
-
-          <h2 className="font-bold text-4xl w-full text-center mt-32 my-16">
-            Mais Artigos
-          </h2>
-
-          <ul className="flex flex-col items-center relative">
-            <Article
-              title="DevNews Weekly #003: O Deno irá substituir o node no backend?"
-              img={blog3}
-              date="Abril 15, 2023"
-              link="https://www.linkedin.com/pulse/devnews-weekly-003-o-deno-ir%25C3%25A1-substituir-node-backend/?trackingId=SgFBwxAfSbKI7%2F7SXvuuFg%3D%3D"
-            />
-            <Article
-              title="DevNews Weekly #002: Compreendendo a Notação Big O e sua Aplicação na Otimização de Soluções Computacionais"
-              img={blog4}
-              date="Abril 08, 2023"
-              link="https://www.linkedin.com/pulse/devnews-weekly-001-compreendendo-nota%25C3%25A7%25C3%25A3o-big-o-e-sua/?trackingId=EbhVUAH2TKaMrvCMB1MrcQ%3D%3D"
-            />
-            <Article
-              title="DevNews Weekly #001: Desenvolvendo um chatbot com NestJS no backend"
-              img={blog5}
-              date="Abril 01, 2023"
-              link="https://www.linkedin.com/pulse/desenvolvendo-um-chatbot-com-nestjs-backend-%25E1%25B5%2588%25E1%25B5%2589%25E1%25B5%259B-/?trackingId=%2Fdb96%2BsUSCqzrRv%2Fwi30zg%3D%3D"
-            />
-          </ul>
+          <Lista titulo="Do blog" itens={posts} />
+          <Lista titulo="Guias e artigos" itens={artigos} />
+          <Lista titulo="Publicados em outros lugares" itens={FORA.map((a) => ({ ...a, data: a.onde }))} />
         </Layout>
       </main>
     </>
   );
+}
+
+export async function getStaticProps() {
+  const [perfil, posts, artigos] = await Promise.all([ler("perfil"), ler("posts"), ler("paginas", { site: "artigos" })]);
+  const doBlog = (posts ?? []).map((p) => ({ titulo: p.titulo, resumo: p.resumo, capa: p.capa || "", tempo: `${p.minutos} min de leitura`, data: dia(p.publicado), url: `${perfil.sites.blog}/blogs/${p.slug}` }));
+  const guias = (artigos ?? []).map((p) => ({ titulo: p.titulo, capa: p.capa || "", data: dia(p.data), url: `${perfil.sites.artigos}/posts/${p.slug}` }));
+  const destaques = doBlog.filter((p) => p.capa).slice(0, 2);
+  return { props: { destaques, posts: doBlog.filter((p) => !destaques.includes(p)), artigos: guias }, revalidate: 30 };
 }

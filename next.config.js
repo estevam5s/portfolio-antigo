@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+module.exports = {
   reactStrictMode: true,
+  // as imagens vêm prontas (webp) do armazenamento do painel
+  images: { unoptimized: true },
 }
-
-module.exports = nextConfig

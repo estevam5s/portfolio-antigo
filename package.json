@@ -1,22 +1,25 @@
 {
-  "name": "developer-portfolio",
-  "version": "0.1.0",
+  "name": "portfolio-estevam",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "reserva": "node scripts/reserva.mjs"
   },
   "dependencies": {
     "eslint": "^8.35.0",
     "eslint-config-next": "^13.2.1",
     "framer-motion": "^10.0.1",
-    "next": "^13.2.1",
+    "next": "^14.2.35",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-tsparticles": "^2.12.2",
-    "tsparticles": "^2.12.0"
+    "tsparticles": "^2.12.0",
+    "marked": "latest",
+    "sanitize-html": "latest",
+    "shiki": "latest"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.13",

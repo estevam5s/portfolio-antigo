@@ -1,28 +1,20 @@
 import AnimatedText from "@/components/AnimatedText";
-import { HireMe } from "@/components/HireMe";
 import { LinkArrow } from "@/components/Icons";
 import Layout from "@/components/Layout";
-import Head from "next/head";
+import Topo from "@/components/Topo";
+import { ler } from "@/lib/painel.mjs";
 import Image from "next/image";
 import Link from "next/link";
-import lightBulb from "../../public/images/svgs/miscellaneous_icons_1.svg";
-import profilePic from "../../public/images/profile/developer-pic-1.png";
 import TransitionEffect from "@/components/TransitionEffect";
 import ParticlesContainer from '../components/ParticlesContainer';
 
 
-export default function Home() {
+export default function Home({ perfil }) {
+  const link = (t) => perfil.contatos.find((c) => c.titulo.toLowerCase().startsWith(t))?.url;
 
   return (
     <>
-      <Head>
-        <title>Portfólio Profissional </title>
-        <meta
-          name="description"
-          content="Explore o portfólio do desenvolvedor Nestjs da Estácio e 
-          descubra os mais recentes projetos no backend e artigos de engenharia de software."
-        />
-      </Head>
+      <Topo titulo="Portfólio" descricao={perfil.apresentacao} imagem={perfil.foto} />
 
       <TransitionEffect />
 
@@ -35,9 +27,11 @@ export default function Home() {
           <div className="flex w-full items-start justify-between md:flex-col">
             <div className="w-1/2 lg:hidden md:inline-block md:w-full">
               <Image
-                src={profilePic}
-                alt="CodeBucks"
-                className="h-auto w-full"
+                src={perfil.foto}
+                alt={perfil.nome}
+                width={800}
+                height={800}
+                className="aspect-square w-full max-w-lg rounded-3xl object-cover object-top"
                 sizes="100vw"
                 priority
               />
@@ -48,30 +42,30 @@ export default function Home() {
                 text="Transformando visão em realidade com código."
                 className="!text-left !text-6xl xl:!text-5xl lg:!text-center lg:!text-6xl md:!text-5xl sm:!text-3xl"
               />
-              <p className="my-4 text-base font-medium md:text-sm sm:!text-xs">
-                Como um desenvolvedor backend em formação, me dedico a transformar ideias em aplicações inovadoras ao lado do servidor. Explore meus projetos e artigos mais recentes, mostrando minha experiência em Nest, GraphQL e TS.
+              <p className="mt-4 w-full text-lg font-bold text-primary dark:text-primaryDark">{perfil.cargo}, {perfil.local}</p>
+              <p className="my-4 text-base font-medium md:text-sm ">
+                {perfil.apresentacao}
               </p>
 
               <div className="mt-2 flex items-center self-start lg:self-center">
                 <Link
-                  href="/dummy.pdf"
+                  href={link("currículo") ?? perfil.sites.curriculo}
                   target={"_blank"}
                   className={`flex items-center rounded-lg border-2 border-solid bg-dark p-2.5 px-6 text-lg font-semibold
-            capitalize text-light hover:border-dark hover:bg-transparent hover:text-dark 
+             text-light hover:border-dark hover:bg-transparent hover:text-dark 
             dark:bg-light dark:text-dark dark:hover:border-light dark:hover:bg-dark dark:hover:text-light
             md:p-2 md:px-4 md:text-base
              `}
-                  download
                 >
-                  Resume <LinkArrow className="ml-1 !w-6 md:!w-4" />
+                  Currículo <LinkArrow className="ml-1 !w-6 md:!w-4" />
                 </Link>
 
                 <Link
-                  href="mailto:profissional.ti@estevam-souza.online"
-                  className="ml-4 text-lg font-medium capitalize text-dark underline 
+                  href={link("e-mail") ?? perfil.site}
+                  className="ml-4 text-lg font-medium  text-dark underline 
                   dark:text-light md:text-base"
                 >
-                  Contact
+                  Contato
                 </Link>
               </div>
             </div>
@@ -81,4 +75,8 @@ export default function Home() {
       </article>
     </>
   );
+}
+
+export async function getStaticProps() {
+  return { props: { perfil: await ler("perfil") }, revalidate: 30 };
 }

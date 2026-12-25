@@ -81,7 +81,7 @@ const Navbar = () => {
         aria-expanded={isOpen}
         onClick={handleClick}
       >
-        <span className="sr-only">Open main menu</span>
+        <span className="sr-only">Abrir o menu</span>
         <span className={`bg-dark dark:bg-light block h-0.5 w-6 rounded-sm transition-all duration-300 ease-out ${isOpen ? 'rotate-45 translate-y-1' : '-translate-y-0.5'}`}></span>
         <span className={`bg-dark dark:bg-light block h-0.5 w-6 rounded-sm transition-all duration-300 ease-out ${isOpen ? 'opacity-0' : 'opacity-100'} my-0.5`}></span>
         <span className={`bg-dark dark:bg-light block h-0.5 w-6 rounded-sm transition-all duration-300 ease-out ${isOpen ? '-rotate-45 -translate-y-1' : 'translate-y-0.5'}`}></span>
@@ -90,13 +90,13 @@ const Navbar = () => {
       <div className="w-full flex justify-between items-center lg:hidden"
       >
         <nav className="flex items-center justify-center">
-          <CustomLink className="mr-2" href="/" title="Home" />
-          <CustomLink className="mx-2" href="/about" title="About" />
-          <CustomLink className="mx-2" href="/projects" title="Projects" />
-          <CustomLink className="ml-2" href="/articles" title="Articles" />
-          <CustomLink className="ml-3" href="https://setup.estevamsouza.com.br" title="Setup" />
-          <CustomLink className="ml-3" href="https://blog.estevamsouza.com.br" title="Blog" />
-
+          <CustomLink className="mr-2" href="/" title="Início" />
+          <CustomLink className="mx-2" href="/about" title="Sobre" />
+          <CustomLink className="mx-2" href="/projects" title="Projetos" />
+          <CustomLink className="ml-2" href="/articles" title="Artigos" />
+          <CustomLink className="ml-3" href="https://setup-estevam.vercel.app" title="Setup" />
+          <CustomLink className="ml-3" href="https://blog-estevam.vercel.app" title="Blog" />
+          <CustomLink className="ml-3" href="https://curriculo-estevam.vercel.app" title="Currículo" />
         </nav>
         <nav
           className="flex items-center justify-center flex-wrap lg:mt-2
@@ -108,7 +108,7 @@ const Navbar = () => {
             href="https://twitter.com/estevamSouza199"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.9 }}
-            aria-label="Checkout my twitter profile"
+            aria-label="Meu perfil no X"
           >
             <TwitterIcon />
           </motion.a>
@@ -118,7 +118,7 @@ const Navbar = () => {
             href="https://github.com/estevam5s"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.9 }}
-            aria-label="Checkout my github profile"
+            aria-label="Meu perfil no GitHub"
           >
             <GithubIcon />
           </motion.a>
@@ -128,7 +128,7 @@ const Navbar = () => {
             href="https://www.linkedin.com/in/estevam-souza/"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.9 }}
-            aria-label="Checkout my linkedin profile"
+            aria-label="Meu perfil no LinkedIn"
           >
             <LinkedInIcon />
           </motion.a>
@@ -137,7 +137,7 @@ const Navbar = () => {
             className={`w-6 h-6 ease ml-3 flex items-center justify-center rounded-full p-1  
             ${mode === "light" ? "bg-dark  text-light" : "bg-light  text-dark"}
             `}
-            aria-label="theme-switcher"
+            aria-label="Trocar tema"
           >
             {mode === "light" ? (
               <SunIcon className={"fill-dark"} />
@@ -158,12 +158,13 @@ const Navbar = () => {
             animate={{ scale: 1, opacity: 1 }}
           >
             <nav className="flex items-center justify-center flex-col">
-              <CustomMobileLink toggle={handleClick} className="mr-4 lg:m-0 lg:my-2" href="/" title="Home" />
-              <CustomMobileLink toggle={handleClick} className="mx-4 lg:m-0 lg:my-2" href="/about" title="About" />
-              <CustomMobileLink toggle={handleClick} className="mx-4 lg:m-0 lg:my-2" href="/projects" title="Projects" />
-              <CustomMobileLink toggle={handleClick} className="ml-4 lg:m-0 lg:my-2" href="/articles" title="Articles" />
-              <CustomMobileLink toggle={handleClick} className="ml-4 lg:m-0 lg:my-2" href="https://setup.estevamsouza.com.br" title="Setup" />
-              <CustomMobileLink toggle={handleClick} className="ml-4 lg:m-0 lg:my-2" href="https://blog.estevamsouza.com.br/" title="Blog" />
+              <CustomMobileLink toggle={handleClick} className="mr-4 lg:m-0 lg:my-2" href="/" title="Início" />
+              <CustomMobileLink toggle={handleClick} className="mx-4 lg:m-0 lg:my-2" href="/about" title="Sobre" />
+              <CustomMobileLink toggle={handleClick} className="mx-4 lg:m-0 lg:my-2" href="/projects" title="Projetos" />
+              <CustomMobileLink toggle={handleClick} className="ml-4 lg:m-0 lg:my-2" href="/articles" title="Artigos" />
+              <CustomMobileLink toggle={handleClick} className="ml-4 lg:m-0 lg:my-2" href="https://setup-estevam.vercel.app" title="Setup" />
+              <CustomMobileLink toggle={handleClick} className="ml-4 lg:m-0 lg:my-2" href="https://blog-estevam.vercel.app" title="Blog" />
+              <CustomMobileLink toggle={handleClick} className="ml-4 lg:m-0 lg:my-2" href="https://curriculo-estevam.vercel.app" title="Currículo" />
             </nav>
             <nav
               className="flex items-center justify-center  mt-2
@@ -175,7 +176,7 @@ const Navbar = () => {
                 href="https://twitter.com/estevamSouza199"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.9 }}
-                aria-label="Checkout my twitter profile"
+                aria-label="Meu perfil no X"
               >
                 <TwitterIcon />
               </motion.a>
@@ -185,7 +186,7 @@ const Navbar = () => {
                 href="https://github.com/estevam5s"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.9 }}
-                aria-label="Checkout my github profile"
+                aria-label="Meu perfil no GitHub"
               >
                 <GithubIcon />
               </motion.a>
@@ -195,7 +196,7 @@ const Navbar = () => {
                 href="https://www.linkedin.com/in/estevam-souza/"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.9 }}
-                aria-label="Checkout my linkedin profile"
+                aria-label="Meu perfil no LinkedIn"
               >
                 <LinkedInIcon />
               </motion.a>
@@ -204,7 +205,7 @@ const Navbar = () => {
                 className={`w-6 h-6 ease m-1 ml-3 sm:mx-1 flex items-center justify-center rounded-full p-1  
             ${mode === "light" ? "bg-dark  text-light" : "bg-light  text-dark"}
             `}
-                aria-label="theme-switcher"
+                aria-label="Trocar tema"
               >
                 {mode === "light" ? (
                   <SunIcon className={"fill-dark"} />
