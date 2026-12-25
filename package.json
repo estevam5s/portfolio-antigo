@@ -18,7 +18,7 @@
     "react-tsparticles": "^2.12.2",
     "tsparticles": "^2.12.0",
     "marked": "latest",
-    "sanitize-html": "latest",
+    "sanitize-html": "2.13.1",
     "shiki": "latest"
   },
   "devDependencies": {
