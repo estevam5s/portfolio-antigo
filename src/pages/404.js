@@ -1,35 +1,14 @@
-import AnimatedText from "@/components/AnimatedText";
-import Layout from "@/components/Layout";
-import TransitionEffect from "@/components/TransitionEffect";
-import Topo from "@/components/Topo";
-import Link from "next/link";
-import React from "react";
+import Texto from "@/components/Texto";
+import { perdida } from "@/lib/legal.mjs";
 
-const NotFound = () => {
-  return (
-    <>
-      <Topo titulo="Página não encontrada" descricao="Este endereço não existe." />
-      <TransitionEffect />
-      <main className="h-[75vh] w-full dark:bg-dark ">
-        <Layout className="relative !bg-transparent !pt-16 flex flex-col items-center justify-center">
-          <AnimatedText text="404" className=" " />
-          <AnimatedText
-            text="Página não encontrada."
-            className=" !text-7xl "
-          />
-          <Link
-            href="/"
-            className="self-center !mt-4 inline-block rounded-lg border-2 border-solid bg-dark px-4 py-2
-        font-semibold text-light hover:border-dark hover:bg-light hover:text-dark 
-        dark:bg-light dark:text-dark hover:dark:bg-dark hover:dark:text-light hover:dark:border-light
-        "
-          >
-            Voltar ao início
-          </Link>
-        </Layout>
-      </main>
-    </>
-  );
-};
+const html = perdida([
+  ["/", "Início", "Quem é Estevam Souza"],
+  ["/projects", "Projetos", "Sistemas, sites, aplicativos e extensões"],
+  ["/articles", "Artigos", "Posts do blog, guias e artigos"],
+  ["/about", "Sobre", "Experiência, formação e competências"],
+  ["https://www.estevamsouza.com.br/contact", "Contato", "Mande uma mensagem"],
+]);
 
-export default NotFound;
+export default function NaoEncontrada() {
+  return <Texto titulo="Página não encontrada" descricao="Este endereço não existe." html={html} oculta />;
+}

@@ -14,7 +14,7 @@ export default function Home({ perfil }) {
 
   return (
     <>
-      <Topo titulo="Portfólio" descricao={perfil.apresentacao} imagem={perfil.foto} />
+      <Topo titulo="Portfólio" descricao={perfil.apresentacao} dados={{ "@context": "https://schema.org", "@type": "ProfilePage", inLanguage: "pt-BR", mainEntity: { "@type": "Person", name: "Estevam Souza", jobTitle: perfil.cargo, image: perfil.foto, url: "https://www.estevamsouza.com.br" } }} />
 
       <TransitionEffect />
 
