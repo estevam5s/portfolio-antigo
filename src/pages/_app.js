@@ -1,4 +1,5 @@
 import Footer from "@/components/Footer";
+import ChatSistema from "@/components/ChatSistema";
 import Navbar from "@/components/Navbar";
 import "@/styles/globals.css";
 import "@/styles/legal.css";
@@ -24,6 +25,7 @@ export default function App({ Component, pageProps }) {
           <Component key={router.asPath} {...pageProps} />
         </AnimatePresence>
         <Footer />
+        <ChatSistema />
       </div>
     </>
   );
