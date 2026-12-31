@@ -1,4 +1,5 @@
 import { Html, Head, Main, NextScript } from "next/document";
+import { ABERTURA } from "@/lib/abertura";
 import Script from "next/script";
 
 export default function Document() {
@@ -19,6 +20,7 @@ export default function Document() {
 }
   `}
         </Script>
+        <div dangerouslySetInnerHTML={{ __html: ABERTURA }} />
         <Main />
         <NextScript />
       </body>
