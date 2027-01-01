@@ -8,6 +8,7 @@ module.exports = {
   // O sanitize-html chama pacotes que só existem como módulo: embutidos, a função da Vercel não quebra.
   transpilePackages: ["sanitize-html", "htmlparser2", "domelementtype", "domhandler", "domutils", "dom-serializer", "entities"],
   bundlePagesRouterDependencies: true,
+  experimental: { esmExternals: "loose" },
   // as imagens vêm prontas (webp) do armazenamento do painel
   images: { unoptimized: true },
   headers: async () => [{
