@@ -5,6 +5,8 @@ const csp = "default-src 'self'; script-src 'self' 'unsafe-inline' https://siste
 module.exports = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // O sanitize-html chama pacotes que só existem como módulo: embutidos, a função da Vercel não quebra.
+  transpilePackages: ["sanitize-html", "htmlparser2", "domelementtype", "domhandler", "domutils", "dom-serializer", "entities"],
   // as imagens vêm prontas (webp) do armazenamento do painel
   images: { unoptimized: true },
   headers: async () => [{
